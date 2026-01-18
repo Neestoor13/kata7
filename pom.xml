@@ -4,14 +4,16 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>org.example</groupId>
-    <artifactId>kata7</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <groupId>${project.groupId}</groupId>
+    <artifactId>${project.artifactId}</artifactId>
+    <version>1.0.0</version>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.groupId>software.ulpgc</project.groupId>
+        <project.artifactId>moneycalculator</project.artifactId>
     </properties>
 
     <dependencies>
@@ -29,10 +31,11 @@
                 <artifactId>maven-jar-plugin</artifactId>
                 <version>3.4.2</version>
                 <configuration>
+                    <finalName>${project.artifactId}</finalName>
                     <archive>
                         <manifest>
                             <addClasspath>true</addClasspath>
-                            <mainClass>software.ulpgc.kata7.Main</mainClass>
+                            <mainClass>${project.groupId}.${project.artifactId}.application.queen.Main</mainClass>
                         </manifest>
                     </archive>
                 </configuration>
@@ -52,16 +55,15 @@
                         <configuration>
                             <executable>jpackage</executable>
                             <arguments>
-                                <argument>--type</argument>
-                                <argument>app-image</argument>
                                 <argument>--name</argument>
-                                <argument>Kata7</argument>
+                                <argument>${project.artifactId}</argument>
                                 <argument>--input</argument>
                                 <argument>target</argument>
                                 <argument>--main-jar</argument>
-                                <argument>kata7-1.0.jar</argument>
-                                <argument>--main-class</argument>
-                                <argument>es.ulpgc.kata7.Main</argument>
+                                <argument>${project.artifactId}.jar</argument>
+                                <argument>--icon</argument>
+                                <argument>calculator.ico</argument>
+                                <argument>--win-shortcut</argument>
                             </arguments>
                         </configuration>
                     </execution>
